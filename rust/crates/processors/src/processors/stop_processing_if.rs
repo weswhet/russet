@@ -8,9 +8,6 @@ use crate::{string, Result};
 use plist::Dictionary;
 
 pub(crate) fn execute(env: &mut Dictionary, output: Output) -> Result<()> {
-    #[cfg(target_os = "macos")]
-    let result = autopkg_platform::predicate(string(env, "predicate")?, env)?;
-    #[cfg(not(target_os = "macos"))]
     let result = crate::predicate::evaluate(string(env, "predicate")?, env)?;
     output(
         env,

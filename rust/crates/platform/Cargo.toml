@@ -24,4 +24,3 @@ russet-codesign = { path = "../codesign" }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 core-foundation-sys = "0.8"
-objc2 = { version = "0.6", features = ["exception"] }

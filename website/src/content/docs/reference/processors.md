@@ -67,7 +67,7 @@ Russet implements the 46 processors that AutoPkg 3.0.0 includes:
 | `PlistReader` | Reads keys from a property list into variables. | All | Paths inside a disk image need macOS or Linux. |
 | `SignToolVerifier` | Verifies an Authenticode signature. | Windows | Needs `signtool.exe` from the Windows SDK. |
 | `SparkleUpdateInfoProvider` | Gets the download URL and version from a Sparkle feed. | All | Uses curl. |
-| `StopProcessingIf` | Stops a recipe when a predicate is true. | All | On Linux and Windows, supports a subset of the predicate syntax. |
+| `StopProcessingIf` | Stops a recipe when a predicate is true. | All | Uses [moof](https://github.com/keeleysam/moof) instead of Foundation. |
 | `Symlinker` | Creates a symbolic link. | All | Behavior on Windows depends on your permission to create symbolic links. |
 | `URLDownloader` | Downloads a file. | All | Caches downloads and skips unchanged files. Uses Russet's downloader, or curl when the [`UseRussetDownloader`](/reference/preferences/#downloads) preference or the recipe's `curl_opts` require it. |
 | `URLDownloaderPython` | Downloads a file. | All | Kept for recipes that use this name. Russet uses its downloader or curl instead of Python, and ignores `curl_opts`. |

@@ -12,6 +12,7 @@ folder holds the license and notice files the crate publishes.
 | `apfs` | 0.4.1 | MIT | Vendored in `rust/vendor` with Russet patches |
 | `arraydeque` | 0.5.1 | MIT/Apache-2.0 | https://github.com/andylokandy/arraydeque |
 | `atomic-waker` | 1.1.2 | Apache-2.0 OR MIT | https://github.com/smol-rs/atomic-waker |
+| `base64` | 0.22.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `base64` | 0.23.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `base64ct` | 1.8.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | `bit-set` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-set |
@@ -110,14 +111,12 @@ folder holds the license and notice files the crate publishes.
 | `miniz_oxide` | 0.8.9 | MIT OR Zlib OR Apache-2.0 | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide |
 | `miniz_oxide` | 0.9.1 | MIT OR Zlib OR Apache-2.0 | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide |
 | `mio` | 1.2.4 | MIT | https://github.com/tokio-rs/mio |
+| `moof` | 0.1.0 | MIT AND Unicode-3.0 AND ICU | https://github.com/keeleysam/moof |
 | `multiversion_no_op` | 1.0.0 | Apache-2.0 OR MIT | https://github.com/hsivonen/multiversion_no_op |
 | `num-bigint` | 0.5.1 | MIT OR Apache-2.0 | https://github.com/rust-num/num-bigint |
 | `num-conv` | 0.2.2 | MIT OR Apache-2.0 | https://github.com/jhpratt/num-conv |
 | `num-integer` | 0.1.47 | MIT OR Apache-2.0 | https://github.com/rust-num/num-integer |
 | `num-traits` | 0.2.19 | MIT OR Apache-2.0 | https://github.com/rust-num/num-traits |
-| `objc2` | 0.6.5 | MIT | https://github.com/madsmtm/objc2 |
-| `objc2-encode` | 4.1.0 | MIT | https://github.com/madsmtm/objc2 |
-| `objc2-exception-helper` | 0.1.1 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `once_cell` | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
 | `openssl-probe` | 0.2.1 | MIT OR Apache-2.0 | https://github.com/rustls/openssl-probe |
 | `pem-rfc7468` | 0.7.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats/tree/master/pem-rfc7468 |
@@ -229,7 +228,4 @@ These crates publish no license file; their license is the one
 in the table above.
 
 - `cms-0.2.3`
-- `objc2-0.6.5`
-- `objc2-encode-4.1.0`
-- `objc2-exception-helper-0.1.1`
 - `yaml-rust2-0.13.0`

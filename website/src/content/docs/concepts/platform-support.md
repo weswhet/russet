@@ -34,7 +34,6 @@ The following table shows how each kind of operation runs on each platform:
 | macOS code signatures | `codesign` and `pkgutil` | Linux: built-in replacements that check app and installer package signatures against Apple's root certificates. They don't check notarization or revocation. Windows: not supported |
 | Authenticode signatures | Not supported | Windows: `SignToolVerifier` with `signtool.exe` |
 | Chocolatey packages | Not supported | Windows: `ChocolateyPackager` with `choco.exe` |
-| `StopProcessingIf` predicates | Foundation predicates | A documented subset of predicate syntax |
 | Munki metadata for packages and disk images | Supported | Linux: supported, except installer choices. Windows: not supported |
 | Munki catalogs and pkginfo edits | Supported | Supported |
 | Preferences | `com.github.russet` domain | `config.plist` or `config.json` file in the `Russet` folder |
@@ -58,13 +57,6 @@ APFS is DmgCreator's default file system, and Russet has no APFS writer that
 macOS accepts, so an APFS request logs a warning and writes HFS+ instead. macOS
 opens these images the same way, and Munki only copies items out of them.
 Extended attributes in the source folder aren't copied into the image.
-
-## Predicates on Linux and Windows
-
-`StopProcessingIf` evaluates a predicate to decide whether to stop a recipe.
-On macOS, Russet uses the same Foundation predicate engine as Python AutoPkg.
-On Linux and Windows, Russet evaluates a bounded subset of the predicate
-syntax and rejects predicates outside that subset instead of guessing.
 
 ## Munki on Linux and Windows
 
