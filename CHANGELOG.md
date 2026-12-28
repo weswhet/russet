@@ -135,3 +135,6 @@ compatibility version 3.0.0.
   writes HFS+ volumes; when a recipe asks for APFS, the default, it writes
   HFS+ and logs a warning, because there's no APFS writer that macOS accepts.
   Extended attributes aren't copied into the image.
+- StopProcessingIf evaluates predicates with
+  [moof](https://github.com/keeleysam/moof) on every platform, so Linux and
+  Windows take the whole NSPredicate syntax instead of a subset.

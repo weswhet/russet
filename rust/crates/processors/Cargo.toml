@@ -8,7 +8,7 @@ plist = { package = "autopkg-value", path = "../value" }
 glob = "0.3"
 regex = "1"
 fancy-regex = { version = "0.16", path = "../../vendor/fancy-regex" }
-unicode-normalization = "0.1"
+moof = "0.1"
 autopkg-munki = { path = "../munki" }
 xmltree = { version = "0.12", features = ["attribute-order"] }
 serde_json = "1"

@@ -59,8 +59,8 @@ Every processor must remain discoverable on every platform.
 Portable paths of conditional processors must work without DMG support. macOS
 native tooling is required only when a request actually needs Apple inspection,
 mounting, packaging, installation, or signature checks. Metadata-only Munki
-operations are portable. Predicate evaluation uses NSPredicate on macOS and the
-documented subset on Windows and Linux.
+operations are portable. Predicate evaluation uses
+[moof](https://github.com/keeleysam/moof) on every platform.
 
 | Processor | Target capability | Comparison coverage |
 | --- | --- | --- |
@@ -164,9 +164,6 @@ these finite corpora do not establish parity for every possible input.
 - Keep `URLDownloaderPython` as a Rust compatibility name.
 - Keep MunkiCatalogBuilder's warning and no-op behavior; catalog rebuilding is excluded.
 - Reject unsupported platform operations explicitly.
-- Portable predicates include comparisons, boolean operators, parentheses,
-  literals, environment key paths, membership, and string matching with case and
-  diacritic modifiers. Reject syntax outside this subset.
 - Munki metadata parity is pinned to `7.2.0.5787`. Its source-backed makepkginfo option
   declarations are frozen in `munki-makepkginfo-options.json`. Native fixtures
   cover each declaration and alias; complete behavior and failure-path coverage
@@ -188,9 +185,7 @@ membership, string modifiers, wildcard matching, and invalid syntax.
 `predicate-reference-results.json` freezes the results with the pinned source
 commit, capture platform, and a digest of the fixture definitions.
 
-The portable Rust evaluator is tested directly against the captured results,
-including on macOS, where normal processor execution uses Foundation. The CLI
-test `rust/crates/cli/tests/predicate_reference.rs` also runs all 22 cases
+The CLI test `rust/crates/cli/tests/predicate_reference.rs` runs all 22 cases
 through `russet processor-run` on every platform. It compares the final
 environment, exit status, and files with the frozen results, and rejects
 fixtures whose digest doesn't match. To capture the native results again, use

@@ -74,9 +74,9 @@ A few behaviors differ from Python AutoPkg by design:
 - **Munki options:** Russet rejects unknown `makepkginfo` options and options
   that only change `makepkginfo` output, such as `--version`, with an
   explicit error.
-- **Predicates:** on Linux and Windows, `StopProcessingIf` supports a subset
-  of the predicate syntax. For details, see
-  [Platform support](/concepts/platform-support/).
+- **Predicates:** `StopProcessingIf` evaluates predicates with
+  [moof](https://github.com/keeleysam/moof) as the newest stable macOS does,
+  instead of with the host's Foundation.
 - **Platform-specific operations:** an operation that needs another
   platform's tools fails with an error instead of running a partial
   substitute.

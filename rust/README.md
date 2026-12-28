@@ -49,7 +49,7 @@ cargo test --package xtask --locked
 ```
 
 The workspace tests include real local HTTP servers, package and disk image
-tools on macOS, Foundation predicates, signature verification, cache
+tools on macOS, signature verification, cache
 boundaries, report serialization, and isolated helper sockets. Several tests
 compare Russet with outputs frozen from Python AutoPkg, such as the predicate
 results in `compatibility/` and the typed YAML, receipt, and Munki catalog

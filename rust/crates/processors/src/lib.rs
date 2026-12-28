@@ -11,7 +11,6 @@ pub use registry::{
 mod dmg;
 mod download_transport;
 mod package;
-#[cfg(any(not(target_os = "macos"), test))]
 mod predicate;
 mod processors;
 mod python_glob;
