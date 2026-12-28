@@ -249,13 +249,12 @@ pub fn create(source: &Path, image: &Path, options: &CreateOptions) -> io::Resul
         // The volume dates come from the source folder, keeping the output
         // reproducible. HFS+ counts seconds from 1904.
         let root_mtime = fs::metadata(source)?.mtime().max(0) as u64 + HFS_EPOCH_OFFSET;
-        let opts = FormatOpts {
-            volume_name: name,
-            create_date: u32::try_from(root_mtime).unwrap_or(u32::MAX),
-            journaled,
-            catalog_nodes: (entries.len() as u32 / 8 + 64).max(32),
-            ..Default::default()
-        };
+        // FormatOpts is non-exhaustive, so it can't be built as a literal.
+        let mut opts = FormatOpts::default();
+        opts.volume_name = name;
+        opts.create_date = u32::try_from(root_mtime).unwrap_or(u32::MAX);
+        opts.journaled = journaled;
+        opts.catalog_nodes = (entries.len() as u32 / 8 + 64).max(32);
         let mut volume = HfsPlus::format(&mut device, &opts).map_err(fs_error)?;
         // The source folder's owner stands for the user running Russet.
         let root = fs::metadata(source)?;

@@ -927,6 +927,7 @@ pub(crate) mod tests {
     }
     #[cfg(unix)]
     #[test]
+    #[allow(deprecated)]
     fn local_package_retains_metadata_except_stale_download_headers() {
         for processor in ["URLDownloader", "URLDownloaderPython"] {
             let root = tempfile::tempdir().unwrap();

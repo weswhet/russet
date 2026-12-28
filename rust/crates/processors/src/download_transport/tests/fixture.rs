@@ -241,6 +241,7 @@ pub(crate) fn tls_identity() -> (Arc<rustls::ServerConfig>, String) {
     let params =
         rcgen::CertificateParams::new(vec!["127.0.0.1".to_string(), "localhost".into()]).unwrap();
     let leaf = params.signed_by(&key, &issuer).unwrap();
+    #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let config = rustls::ServerConfig::builder_with_provider(provider)
         .with_safe_default_protocol_versions()
