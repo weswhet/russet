@@ -112,7 +112,7 @@ pub(crate) fn header(reader: &mut impl Read) -> io::Result<Option<Header>> {
                 read_uint(&mut cursor, 4)?;
                 Value::Time
             }
-            hash @ (b'F' | b'G' | b'H' | b'I' | b'J') => {
+            hash @ b'F'..=b'J' => {
                 let size = match hash {
                     b'F' => 4,
                     b'G' => 20,
