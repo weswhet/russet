@@ -168,6 +168,8 @@ fn tls(
     trust: &Trust,
     http1_only: bool,
 ) -> Result<(rustls::ClientConfig, Option<[u8; 32]>), String> {
+    // Deprecated only because ring has no post-quantum key exchange.
+    #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let builder = rustls::ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()

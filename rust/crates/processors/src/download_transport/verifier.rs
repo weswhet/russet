@@ -210,6 +210,7 @@ mod tests {
         let mut roots = rustls::RootCertStore::empty();
         roots.add_parsable_certificates(anchors.iter().map(|c| (*c).clone()));
         let anchors = anchors.iter().map(|c| (*c).clone()).collect();
+        #[allow(deprecated)]
         let provider = Arc::new(rustls::crypto::ring::default_provider());
         let verifier = Verifier::new(roots, anchors, provider).unwrap();
         let name = ServerName::try_from(name.to_string()).unwrap();

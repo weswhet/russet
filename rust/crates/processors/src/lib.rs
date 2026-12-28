@@ -270,15 +270,20 @@ fn copy_metadata(source: &Path, destination: &Path, symlink: bool) -> Result<()>
     } else {
         io(fs::metadata(source))?
     };
+    // filetime's suggested std replacements need Rust 1.99.
+    #[allow(deprecated)]
     let accessed = filetime::FileTime::from_last_access_time(&metadata);
+    #[allow(deprecated)]
     let modified = filetime::FileTime::from_last_modification_time(&metadata);
     if symlink {
+        #[allow(deprecated)]
         io(filetime::set_symlink_file_times(
             destination,
             accessed,
             modified,
         ))?;
     } else {
+        #[allow(deprecated)]
         io(filetime::set_file_times(destination, accessed, modified))?;
     }
     #[cfg(unix)]
@@ -864,6 +869,7 @@ mod tests {
     }
     #[cfg(unix)]
     #[test]
+    #[allow(deprecated)]
     fn recursive_copy_preserves_timestamps_and_xattrs() {
         let temp = Temp::new();
         let source = temp.0.join("source");
